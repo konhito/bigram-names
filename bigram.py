@@ -3,8 +3,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from random import Random
 
-START = "<START>"
-END = "<END>"
+START = "<S>"
+END = "<E>"
 
 
 def train(names):
