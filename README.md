@@ -1,6 +1,6 @@
 # Bigram Names
 
-This is my first character-level name generator.
+I'm following Andrej Karpathy's makemore tutorial.This is my first character-level name generator.
 
 It reads one name per line and counts pairs like `<START> → a`, `a → n`, and `a → <END>`. Each row gives the odds for what comes next. To make a name, the model starts at `<START>`, samples one character at a time from the current row, and stops at `<END>` or 24 characters.
 
