@@ -29,10 +29,11 @@ def generate(transitions, random, max_length=24):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate names with a character bigram model.")
+    parser = argparse.ArgumentParser(description="Generate names with a character language model.")
     parser.add_argument("data", nargs="?", type=Path, default=Path(__file__).with_name("names.txt"))
     parser.add_argument("--count", type=int, default=10)
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--model", choices=("bigram", "mlp"), default="bigram")
     args = parser.parse_args()
 
     if args.count < 1:
@@ -45,6 +46,17 @@ def main():
     names = [line.strip().lower() for line in lines if line.strip()]
     if not names:
         parser.error("the training file must contain at least one name")
+
+    if args.model == "mlp":
+        try:
+            from mlp import samples
+        except ModuleNotFoundError as error:
+            if error.name == "torch":
+                parser.error("MLP mode requires PyTorch. Install it with: python -m pip install torch")
+            raise
+        for name in samples(names, args.count, args.seed):
+            print(name)
+        return
 
     transitions = train(names)
     random = Random(args.seed)
